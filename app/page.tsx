@@ -53,7 +53,7 @@ const CRED_STATS: { n: string; l: string }[] = [
 const CRED_TRACK: { head: string; body: string }[] = [
   { head: "It all started in films", body: "Co-styled on film sets featuring Deepika Padukone, Alia Bhatt, Kriti Sanon, Jim Sarbh, Pankaj Tripathi, Ajay Devgn, Huma Qureshi & Madhuri Dixit, across blockbusters like Gangubai Kathiawadi and Mimi." },
   { head: "Then came the big brands", body: "Launched 100+ brand campaigns for names like American Tourister and Parachute, and shoots featuring Virat Kohli, Anushka Sharma and Arijit Singh." },
-  { head: "A national first", body: "Launched India's first nationwide personal-shopper program, running on her own diagnostic system, fully booked out in 15 days." },
+  { head: "A national first", body: "Launched India's first nationwide personal-shopper service, running on her own styling system, fully booked out in 15 days." },
   { head: "And now, you", body: "And now that same system reads you, one to one, in a private 30-minute consultation." },
 ];
 const CRED_TRACK_ICONS: React.ReactNode[] = [
@@ -68,7 +68,7 @@ const AGENDA: { tag: string; title: string; desc: string }[] = [
   { tag: "Discovery", title: "Your world, and the rooms you walk into", desc: "We'll talk through your work, your days, and the moments where how you are seen matters most." },
   { tag: "Goal mapping", title: "How you want to be seen", desc: "We'll map where you want to land: the occasions, the rooms, the impression you want to make." },
   { tag: "Diagnosis", title: "Why your image hasn't caught up to your success", desc: "You'll learn why the usual fixes, pricier clothes or chasing trends, don't close the gap." },
-  { tag: "Framework", title: "How the Instant Image Upgrade works", desc: "We'll walk you through the approach, and what the process looks like once you begin." },
+  { tag: "The upgrade", title: "What happens if she takes you on", desc: "Nothing to learn. Nothing to follow. Sanobar does the styling herself. You just walk in looking the part." },
   { tag: "Fit check", title: "Whether it is right for you", desc: "This is not a pitch. If Sanobar is not right for what you need, she will say so plainly." },
 ];
 const AGENDA_ICONS: React.ReactNode[] = [
@@ -86,7 +86,7 @@ const LEAVE: { title: string; desc: string }[] = [
   { title: "Wardrobe Audit", desc: "What to keep, what to let go, and the gaps worth filling." },
   { title: "Grooming Direction", desc: "The finishing details most people miss, that quietly change how put-together you look." },
   { title: "Personal Shopping", desc: "The right pieces sourced for you, so you stop buying wrong." },
-  { title: "Lookbook & Reports", desc: "Everything documented, so you dress right long after the call." },
+  { title: "Lookbook & Style Reports", desc: "Everything documented, so you dress right long after the call." },
 ];
 const LEAVE_ICONS: React.ReactNode[] = [
   I(<><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.6" /></>),
@@ -109,6 +109,18 @@ const FAQ: { q: string; a: React.ReactNode; most?: boolean }[] = [
     a: <>That is exactly who this is for. You are not meant to spend hours on this. The point of one conversation with Sanobar is that she does the reading and the thinking, and hands you a plan, so you never have to guess in the morning again.</>,
   },
   {
+    q: "Is the Instant Image Upgrade a course I have to follow?",
+    a: <>No. It is a done-for-you service. Sanobar does your colour analysis, goes through your wardrobe, shops the right pieces for you and puts every look together in your lookbook. You don&rsquo;t learn it. You wear it.</>,
+  },
+  {
+    q: "Is Sanobar an image coach? Will she work on my body language?",
+    a: <>No. Sanobar is a celebrity stylist, not an image coach, and she does not do body language. She finds your colours, goes through your wardrobe, shops the right pieces for you and puts every look together in your lookbook. You walk into every room looking the part, and people see the change before you say a word.</>,
+  },
+  {
+    q: "Is this related to skincare or weight loss? Will she suggest products to use?",
+    a: <>No. The Instant Image Upgrade is not medical. There is no skincare, no products to use and no weight loss. It is personal styling, meaning how you dress and present yourself. Sanobar finds your colours, goes through your wardrobe, shops the right pieces for you and puts every look together in your lookbook. Everything is built for your body as it is today.</>,
+  },
+  {
     q: "Will a stylist actually change how people see me?",
     a: <>Yes, and it is the fastest lever you have. People decide your level in the first few seconds, before you speak. Change what they see first, and you stop having to prove your level in every room.</>,
   },
@@ -117,12 +129,20 @@ const FAQ: { q: string; a: React.ReactNode; most?: boolean }[] = [
     a: <>Your body is not the problem, and it never was. Any set of proportions can be dressed well once someone reads them properly. That reading is the whole job of the consultation, built around the body you actually have, not an ideal one.</>,
   },
   {
+    q: "I already own expensive clothes, and someone shops for me. Why do I need this?",
+    a: <>Because owning good pieces and being styled are not the same thing. A cupboard of expensive clothes with no single plan is exactly the problem this solves. Sanobar builds the plan that makes what you own, and what you buy next, finally work together for your body.</>,
+  },
+  {
+    q: "I don't have 7 days free. Can this be done as per my availability?",
+    a: <>Yes. The Instant Image Upgrade normally runs over 7 days. If you don&rsquo;t have 7 days at a stretch, Sanobar plans it as per your availability. You don&rsquo;t need to give a fixed duration. Scattered dates are fine.</>,
+  },
+  {
     q: "Is this a sales call in disguise? What does it cost?",
     a: <>No. It is {PRICE_LABEL} to hold your slot, and that is all the consultation costs. The first conversation is about you, and Sanobar will give you a real, honest read whether or not you ever work with her further. What that leads to afterward is entirely your call.</>,
   },
   {
-    q: "I already own expensive clothes, and someone shops for me. Why do I need this?",
-    a: <>Because owning good pieces and being styled are not the same thing. A cupboard of expensive clothes with no single plan is exactly the problem this solves. Sanobar builds the plan that makes what you own, and what you buy next, finally work together for your body.</>,
+    q: "Can I pay for the Upgrade in EMI?",
+    a: <>Yes. The Instant Image Upgrade is available on easy EMI. You don&rsquo;t have to pay the full amount at once. The {PRICE_LABEL} audit is separate, and that is the only payment to book your slot.</>,
   },
   {
     q: "Why should I do this now?",
@@ -167,7 +187,7 @@ export default function Page() {
               films and campaigns featuring <span className="hi-hl">Shah Rukh Khan, Deepika Padukone, Martin Garrix</span> and
               many of India&rsquo;s biggest names. In a private 30-minute <span className="hi-hl">Celebrity Image
               Audit</span>, she studies your personal image, identifies exactly what is holding it back, shows you how
-              to fix it, and tells you honestly if you are a right fit for her Instant Image Upgrade.
+              to fix it, and tells you honestly if you are a right fit for her personal styling service, the Instant Image Upgrade.
             </p>
           </div>
 
@@ -415,7 +435,7 @@ export default function Page() {
             <span className="r-index" aria-hidden="true">04</span>
             <span className="sec-eyebrow">What the upgrade includes</span>
             <h2 className="r-h2">Your personal <em>Instant Image Upgrade</em></h2>
-            <p className="r-sub">A complete image transformation, built only for you. Your colours, your wardrobe, your shopping and the plan to hold it all together, done with Sanobar.</p>
+            <p className="r-sub">A complete style upgrade, built only for you. Your colours, your wardrobe, your shopping and the plan to hold it all together, done for you by Sanobar.</p>
           </header>
           <ul className="bp-leave">
             {LEAVE.map((d, i) => (

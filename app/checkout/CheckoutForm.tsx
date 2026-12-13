@@ -80,6 +80,7 @@ export default function CheckoutForm({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState("");
   const [sdkReady, setSdkReady] = useState(false);
+  const [ack, setAck] = useState(false);
 
   /* The sticky bar is the same submit button, shown only once the real one has
      scrolled out of view. Two visible copies of one CTA reads as a bug, so the
@@ -141,7 +142,7 @@ export default function CheckoutForm({
     e.preventDefault();
     setTouched(true);
     setFailed("");
-    if (!valid || busy) return;
+    if (!valid || busy || !ack) return;
     if (!sdkReady) {
       setFailed("Payment is still loading. Give it a second and try again.");
       return;
@@ -319,7 +320,20 @@ export default function CheckoutForm({
         Reschedule up to 24 hours before your slot.
       </p>
 
-      <button className="co-btn" type="submit" disabled={busy} ref={btnRef}>
+      <label className="co-ack">
+        <input
+          className="co-ack-box"
+          type="checkbox"
+          checked={ack}
+          onChange={(e) => setAck(e.target.checked)}
+        />
+        <span className="co-ack-t">
+          I understand that after payment, I&rsquo;ll <strong>wait up to 10 seconds</strong> for the booking page to
+          open, then <strong>pick my preferred date and time</strong>.
+        </span>
+      </label>
+
+      <button className="co-btn" type="submit" disabled={busy || !ack} ref={btnRef}>
         {busy ? "Opening payment" : `Pay ${amountLabel} & Book My Slot`}
         {busy ? null : (
           <span className="arrow" aria-hidden="true">
@@ -331,7 +345,7 @@ export default function CheckoutForm({
       {/* Sticky twin. Same form, same submit, so validation and the Razorpay
           open path are shared rather than duplicated. */}
       <div className={`co-sticky${stuck ? " is-on" : ""}`} aria-hidden={!stuck}>
-        <button className="co-btn co-btn--sticky" type="submit" disabled={busy} tabIndex={stuck ? 0 : -1}>
+        <button className="co-btn co-btn--sticky" type="submit" disabled={busy || !ack} tabIndex={stuck ? 0 : -1}>
           {busy ? "Opening payment" : `Pay ${amountLabel} & Book My Slot`}
           {busy ? null : (
             <span className="arrow" aria-hidden="true">

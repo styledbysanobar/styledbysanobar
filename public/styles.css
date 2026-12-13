@@ -2009,8 +2009,6 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
 /* reusable italic-to-gold emphasis (every ref italic becomes gold, never italic) */
 .pr-gold{font-style:normal;color:var(--gold)}
 
-/* centred eyebrow with a short gold hairline beneath */
-.pr-eyebrow::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin:11px auto 0}
 
 /* two square panels side by side (no centre gap marker) */
 .pr-panels{width:100%;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:clamp(16px,2.4vw,28px);
@@ -2629,6 +2627,21 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
   color:rgba(var(--cream-rgb),.6);margin:clamp(4px,.8vh,7px) 0 clamp(12px,1.8vh,16px)}
 .co-reschedule-ic{flex:0 0 auto;width:16px;height:16px;color:var(--gold-soft)}
 
+.co-ack{display:flex;align-items:flex-start;gap:11px;cursor:pointer;
+  margin:0 0 clamp(10px,1.6vh,14px);padding:12px 14px;
+  border:1px solid rgba(var(--gold-rgb),.35);background:rgba(var(--gold-rgb),.05);border-radius:var(--r-card)}
+.co-ack-box{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;
+  border:1px solid var(--gold);border-radius:calc(var(--r-sm) / 2);background:transparent;cursor:pointer;
+  display:grid;place-content:center;transition:background .2s var(--ease)}
+.co-ack-box::after{content:"";width:9px;height:5px;margin-top:-2px;
+  border-left:2px solid var(--cta-ink);border-bottom:2px solid var(--cta-ink);
+  transform:rotate(-45deg);opacity:0;transition:opacity .2s var(--ease)}
+.co-ack-box:checked{background:var(--gold)}
+.co-ack-box:checked::after{opacity:1}
+.co-ack-box:focus-visible{outline:1px solid var(--gold-bright);outline-offset:2px}
+.co-ack-t{font-family:var(--f-body);font-size:clamp(12.5px,1.35vw,13.5px);line-height:1.55;color:rgba(var(--cream-rgb),.8)}
+.co-ack-t strong{font-weight:600;color:var(--cream)}
+
 /* three pointers under the CTA, one row, wrapping to a stack only when the
    labels genuinely stop fitting */
 .co-assurance{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -2705,7 +2718,7 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
   letter-spacing:var(--cta-track);text-transform:uppercase;
   transition:background .3s var(--ease),color .3s var(--ease)}
 .co-btn:hover:not(:disabled){background:transparent;color:var(--gold-bright)}
-.co-btn:disabled{opacity:.55;cursor:progress}
+.co-btn:disabled{opacity:.55;cursor:not-allowed}
 .co-btn .arrow{transition:transform .3s var(--ease)}
 .co-btn:hover:not(:disabled) .arrow{transform:translateX(4px)}
 

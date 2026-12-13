@@ -57,6 +57,13 @@ export async function POST(req: Request) {
     "";
   const clientUserAgent = req.headers.get("user-agent") || "";
 
+  /* City from the host's IP geolocation. Vercel sets this header URL-encoded. */
+  const rawCity = req.headers.get("x-vercel-ip-city") || "";
+  let city = rawCity;
+  try {
+    city = decodeURIComponent(rawCity);
+  } catch {}
+
   /* fbclid + UTMs saved by middleware.ts on the visitor's landing page. The
      checkout's own query string (sent in the body) is only the fallback, for a
      browser that refused the cookie. */
@@ -83,6 +90,7 @@ export async function POST(req: Request) {
     fbclid: truncate(pick("fbclid", body?.fbclid)),
     ip: truncate(clientIp),
     ua: truncate(clientUserAgent),
+    city: truncate(city),
     utm_source: truncate(pick("utm_source", body?.utm?.source)),
     utm_medium: truncate(pick("utm_medium", body?.utm?.medium)),
     utm_campaign: truncate(pick("utm_campaign", body?.utm?.campaign)),

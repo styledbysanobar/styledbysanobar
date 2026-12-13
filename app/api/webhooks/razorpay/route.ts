@@ -140,6 +140,7 @@ export async function POST(req: Request) {
         phone: notes.phone,
         firstName,
         lastName,
+        city: notes.city,
         countryCode: "in",
         fbc: notes.fbc,
         fbp: notes.fbp,

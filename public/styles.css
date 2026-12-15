@@ -2888,3 +2888,4 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
   .hi-hero-offer{position:relative;z-index:2}
 }
 @media(max-width:720px){.rc-portrait{margin-top:clamp(14px,4vw,22px)}}
+.co-stylist-photo{object-position:50% 20%}

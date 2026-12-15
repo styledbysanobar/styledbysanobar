@@ -195,8 +195,7 @@ export default function Page() {
             <span className="hi-hero-glow" aria-hidden="true" />
             <span className="hi-hero-imgclip">
               <picture>
-                <source media="(max-width: 820px)" srcSet="/images/hero_photo_mobile.webp" />
-                <img className="hi-hero-img" src="/images/hero_photo.png" alt="Sanobar Samir" />
+                <img className="hi-hero-img" src="/images/hero_photo_v3.webp" alt="Sanobar Samir" width={1122} height={1402} />
               </picture>
             </span>
           </figure>
@@ -274,11 +273,9 @@ export default function Page() {
         <div className="r-inner">
           <div className="rc-top">
             <figure className="rc-portrait">
-              {/* built from 7779d863-...png: the cutout is padded to exactly 4:5
-                  so the frame's object-fit:cover crops nothing off her hair */}
               <span className="rc-portrait-glow" aria-hidden="true" />
-              <img className="rc-portrait-img" src="/images/about_portrait.webp"
-                   alt="Sanobar Samir" width={980} height={1120} loading="lazy" />
+              <img className="rc-portrait-img" src="/images/about_portrait_v2.webp"
+                   alt="Sanobar Samir" width={901} height={1126} loading="lazy" />
             </figure>
             <div className="rc-right">
               <header className="r-head rc-head reveal">

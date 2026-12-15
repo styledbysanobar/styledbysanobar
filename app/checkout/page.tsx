@@ -105,7 +105,7 @@ export default function CheckoutPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="co-stylist-photo"
-                src="/images/about_portrait.webp"
+                src="/images/checkout_portrait.webp"
                 alt="Sanobar Samir"
                 width={168}
                 height={168}

@@ -19,7 +19,7 @@
    Keep this in step with NEXT_PUBLIC_CHECKOUT_AMOUNT_PAISE — it is the only
    other place the number is written, and it is the value production falls back
    to if the variable is ever dropped from Vercel. */
-export const FALLBACK_PAISE = 19700; // Rs 197
+export const FALLBACK_PAISE = 49700; // Rs 497
 
 /** The consultation fee in paise. */
 export function amountPaise(): number {

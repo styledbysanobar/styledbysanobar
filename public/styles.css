@@ -1820,6 +1820,47 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
 .hi-cta-why-txt strong{color:var(--cream);font-weight:500}
 
 
+/* NEW YEAR OFFER. An ivory ribbon announces it, then the price is set as type
+   inside the audit card and above the finale button. No box of its own. */
+.hi-ribbon{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,30px);
+  padding:9px 14px;background:linear-gradient(90deg,var(--paper-2),var(--cream) 30%,var(--cream) 70%,var(--paper-2));
+  border-bottom:2px solid var(--gold);color:var(--oxblood);text-decoration:none;white-space:nowrap;
+  font-family:var(--f-display);font-size:clamp(13px,1.3vw,16px);line-height:1.2}
+.hi-ribbon-name{font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.hi-ribbon-price s{opacity:.68;margin-right:3px}
+.hi-ribbon-price strong{font-size:1.4em;font-weight:700}
+.hi-ribbon-end{font-weight:500}
+
+.hi-offer{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:clamp(14px,1.8vh,18px);border-top:1px solid rgba(var(--gold-soft-rgb),.40)}
+.hi-offer-id{display:flex;flex-direction:column;gap:5px}
+.hi-offer-title{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,1.75vw,25px);line-height:1.1;color:var(--cream)}
+.hi-offer-end{font-family:var(--f-body);font-size:14.5px;line-height:1.3;color:var(--champagne)}
+.hi-offer-price{display:flex;align-items:baseline;gap:12px;font-family:var(--f-display);white-space:nowrap;line-height:1}
+.hi-offer-price s{font-size:21px;color:rgba(var(--champagne-rgb),.7);text-decoration-thickness:1px}
+/* lit metal type, the same rail as the headline turn */
+.hi-offer-price strong{font-size:clamp(44px,3.9vw,56px);font-weight:600;letter-spacing:-.02em;color:var(--gold-bright);
+  background-image:var(--gold-rail-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hi-offer--finale{flex-direction:column;justify-content:center;gap:12px;border:0;padding:0;margin:clamp(30px,4.4vh,46px) auto 0}
+.hi-offer--finale .hi-offer-id{flex-direction:row;align-items:center;gap:16px;width:100%;max-width:520px}
+/* the hairlines run out either side of the line of type, as on the pull quote */
+.hi-offer--finale .hi-offer-id::before,.hi-offer--finale .hi-offer-id::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.75))}
+.hi-offer--finale .hi-offer-id::after{transform:scaleX(-1)}
+.hi-offer--finale .hi-offer-title{font-size:19px}
+.hi-offer--finale .hi-offer-end{font-size:16px}
+.r-finale .hi-offer + .cta-btn{margin-top:20px}
+@media(max-width:480px){
+  .hi-offer{gap:10px}
+  .hi-offer-price{gap:9px}
+  .hi-offer-price s{font-size:18px}
+  .hi-offer-price strong{font-size:42px}
+  .hi-offer--finale .hi-offer-id{gap:11px}
+  .hi-offer--finale .hi-offer-title{font-size:17px}
+  .hi-offer--finale .hi-offer-end{font-size:15px}
+}
+@media(max-width:380px){.hi-sticky-scarce{gap:6px;letter-spacing:.03em!important}}
+
 /* proof rail across the bottom of the hero (front-loaded) — stats on the left,
    client logos on the right, split by one vertical hairline. The logos live HERE
    rather than under the CTA on purpose: the offer column already carries card +
@@ -2256,7 +2297,7 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
 .hi-sticky-scarce{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
   font-family:var(--f-mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
   color:var(--gold-soft)}
-.hi-sticky-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+.hi-sticky-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);
   animation:stickyPulse 2s var(--ease) infinite}
 @keyframes stickyPulse{
   0%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),.55)}
@@ -2286,7 +2327,7 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
   .hi-sticky{flex-direction:column;align-items:stretch;gap:7px;
     padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));
     transform:translateY(0)!important;pointer-events:auto!important}
-  .hi-sticky-scarce{justify-content:center;font-size:10px}
+  .hi-sticky-scarce{justify-content:center;font-size:10px;letter-spacing:.06em;white-space:nowrap}
   .hi-sticky-btn{width:100%;padding:16px 20px;font-size:12.5px;
     animation:stickyBtnBreathe 3.2s var(--ease) infinite}
   /* clear the bar so the finale CTA and colophon are never trapped behind it */
@@ -2641,6 +2682,11 @@ body.dimming .dim-veil{opacity:1;pointer-events:all}
 .co-ack-box:focus-visible{outline:1px solid var(--gold-bright);outline-offset:2px}
 .co-ack-t{font-family:var(--f-body);font-size:clamp(12.5px,1.35vw,13.5px);line-height:1.55;color:rgba(var(--cream-rgb),.8)}
 .co-ack-t strong{font-weight:600;color:var(--cream)}
+
+/* the New Year price, last thing read before the button. Type comes from .hi-offer */
+.co-offer{margin:clamp(6px,1vh,10px) 0 clamp(16px,2.2vh,20px)}
+@media(max-width:480px){.co-offer .hi-offer-title{font-size:18px;white-space:nowrap}}
+p.hi-ribbon{margin:0}
 
 /* three pointers under the CTA, one row, wrapping to a stack only when the
    labels genuinely stop fitting */

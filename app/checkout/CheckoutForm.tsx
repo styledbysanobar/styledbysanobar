@@ -68,9 +68,12 @@ type Fields = { name: string; email: string; phone: string };
 
 export default function CheckoutForm({
   amountLabel,
+  offer,
   testimonial,
 }: {
   amountLabel: string;
+  /* The New Year offer, only while it runs. */
+  offer?: { was: string; ends: string };
   /* One short quote, rendered between the fields and the button. Omitted
      entirely when empty, so the page never ships a hollow proof slot. */
   testimonial?: { quote: string; name: string };
@@ -332,6 +335,18 @@ export default function CheckoutForm({
           open, then <strong>pick my preferred date and time</strong>.
         </span>
       </label>
+
+      {offer ? (
+        <div className="hi-offer co-offer">
+          <div className="hi-offer-id">
+            <span className="hi-offer-title">New Year Offer</span>
+            <span className="hi-offer-end">Ends {offer.ends}</span>
+          </div>
+          <div className="hi-offer-price">
+            <s>{offer.was}</s> <strong>{amountLabel}</strong>
+          </div>
+        </div>
+      ) : null}
 
       <button className="co-btn" type="submit" disabled={busy || !ack} ref={btnRef}>
         {busy ? "Opening payment" : `Pay ${amountLabel} & Book My Slot`}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import GoldRailDefs from "../GoldRailDefs";
-import { PRICE_LABEL } from "../lib/price";
+import { offerActive, OFFER_ENDS_LABEL, priceLabel, REGULAR_PRICE_LABEL } from "../lib/price";
 import CheckoutForm from "./CheckoutForm";
 import Included from "./Included";
 
@@ -68,9 +68,19 @@ const INCLUDED: { n: string; t: string; d: string }[] = [
 ];
 
 export default function CheckoutPage() {
-  const rupees = PRICE_LABEL;
+  const rupees = priceLabel();
+  const offer = offerActive() ? { was: REGULAR_PRICE_LABEL, ends: OFFER_ENDS_LABEL } : undefined;
 
   return (
+    <>
+    {/* The same ivory bar as the landing page, so the offer follows them here. */}
+    {offer ? (
+      <p className="hi-ribbon">
+        <span className="hi-ribbon-name">New Year Offer</span>
+        <span className="hi-ribbon-price"><s>{offer.was}</s> <strong>{rupees}</strong></span>
+        <span className="hi-ribbon-end">Ends {offer.ends}</span>
+      </p>
+    ) : null}
     <main className="co-page">
       <GoldRailDefs />
 
@@ -172,7 +182,7 @@ export default function CheckoutPage() {
                 This is where your confirmation and the call link are sent.
               </p>
 
-              <CheckoutForm amountLabel={rupees} testimonial={TESTIMONIAL} />
+              <CheckoutForm amountLabel={rupees} offer={offer} testimonial={TESTIMONIAL} />
             </section>
           </div>
         </div>
@@ -184,5 +194,6 @@ export default function CheckoutPage() {
         </p>
       </div>
     </main>
+    </>
   );
 }

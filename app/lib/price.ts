@@ -21,8 +21,22 @@
    to if the variable is ever dropped from Vercel. */
 export const FALLBACK_PAISE = 49700; // Rs 497
 
+/* The New Year offer. While it runs it overrides the env var, so the page, the
+   checkout and the Razorpay charge all move together, and all three go back on
+   their own when it ends. The wedding fee is not part of it. */
+export const REGULAR_PAISE = 49700; // the struck-through price, Rs 497
+export const OFFER_PAISE = 19700; // Rs 197
+export const OFFER_ENDS_LABEL = "January 4";
+/* Midnight IST at the END of January 4, so the whole day is included. */
+const OFFER_ENDS_AT = Date.parse("2027-01-05T00:00:00+05:30");
+
+export function offerActive(now = Date.now()): boolean {
+  return now < OFFER_ENDS_AT;
+}
+
 /** The consultation fee in paise. */
 export function amountPaise(): number {
+  if (offerActive()) return OFFER_PAISE;
   const raw = process.env.NEXT_PUBLIC_CHECKOUT_AMOUNT_PAISE;
   const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0) {
@@ -43,13 +57,16 @@ export function amountRupeesLabel(paise = amountPaise()): string {
   return Number.isInteger(rupees) ? String(rupees) : rupees.toFixed(2);
 }
 
-/** The fee as the copy writes it. Every "Rs 197" on the page is this constant.
+/** The fee as the copy writes it. Every "Rs 197" on the page is this call.
  *
- *  A plain const, not a hook or a fetch: NEXT_PUBLIC_ values are inlined at
- *  BUILD time, so this is a literal in the output and costs nothing at runtime.
- *  The flip side is that changing the variable on Vercel needs a redeploy to
- *  take effect — editing it in the dashboard alone will not move the page. */
-export const PRICE_LABEL = `₹${amountRupeesLabel()}`;
+ *  A function, not a const: the offer ends on a date, so the figure has to be
+ *  worked out when the page renders. NEXT_PUBLIC_ values are still inlined at
+ *  BUILD time, so changing the variable on Vercel needs a redeploy. */
+export function priceLabel(): string {
+  return `₹${amountRupeesLabel()}`;
+}
+
+export const REGULAR_PRICE_LABEL = `₹${amountRupeesLabel(REGULAR_PAISE)}`;
 
 /* The Dulha Edit's Wedding Look Audit fee. Its own variable, so moving the
    Instant Image fee never moves this one. */

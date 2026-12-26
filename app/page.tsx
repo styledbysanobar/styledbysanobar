@@ -1,7 +1,7 @@
 import FunnelScripts from "./FunnelScripts";
 import GoldRailDefs from "./GoldRailDefs";
 import Testimonials from "./Testimonials";
-import { PRICE_LABEL } from "./lib/price";
+import { offerActive, OFFER_ENDS_LABEL, priceLabel, REGULAR_PRICE_LABEL } from "./lib/price";
 
 /* SANOBAR — high-ticket single-page funnel ("Instant Image Upgrade").
    One page, one action: apply for a one-to-one Instant Image Upgrade. Structure
@@ -14,6 +14,23 @@ import { PRICE_LABEL } from "./lib/price";
 /* Every CTA on this page now goes to the consultation fee step, not straight to
    the calendar. /checkout takes the payment and then forwards to /book. */
 const BOOK_HREF = "/checkout";
+
+/* Re-render every minute, so the New Year price leaves the page when it ends. */
+export const revalidate = 60;
+
+/* The New Year price. Never its own box: in the hero it is the closing line of the
+   audit card, at the finale it stands free between hairlines above the button. */
+function OfferPrice({ finale }: { finale?: boolean }) {
+  return (
+    <div className={`hi-offer${finale ? " hi-offer--finale" : ""}`}>
+      <div className="hi-offer-id">
+        <span className="hi-offer-title">New Year Offer</span>
+        <span className="hi-offer-end">Ends {OFFER_ENDS_LABEL}</span>
+      </div>
+      <div className="hi-offer-price"><s>{REGULAR_PRICE_LABEL}</s> <strong>{priceLabel()}</strong></div>
+    </div>
+  );
+}
 
 /* ---- inline line-icon helper ----
    Strokes reference #goldRail rather than currentColor, so every glyph on the
@@ -102,7 +119,7 @@ const LEAVE_ICONS: React.ReactNode[] = [
    mapping live there, next to the component that uses them. */
 
 /* §7 FAQ: objections in order; the first opens by default and carries the pill. */
-const FAQ: { q: string; a: React.ReactNode; most?: boolean }[] = [
+const faq = (PRICE_LABEL: string): { q: string; a: React.ReactNode; most?: boolean }[] => [
   {
     q: "I do not have a style problem, I have no time. Is this even for me?",
     most: true,
@@ -170,11 +187,20 @@ const HERO_LOGOS: { name: string; src: string; scale?: number }[] = [
 ];
 
 export default function Page() {
+  const PRICE_LABEL = priceLabel();
+  const offer = offerActive();
   return (
     <main className="result hi">
       <GoldRailDefs />
       {/* ============ [1] HERO — two-column: text stack left, tall portrait
            right; stacks on mobile with the image between body and card ======= */}
+      {offer ? (
+        <a className="hi-ribbon" href={BOOK_HREF}>
+          <span className="hi-ribbon-name">New Year Offer</span>
+          <span className="hi-ribbon-price"><s>{REGULAR_PRICE_LABEL}</s> <strong>{PRICE_LABEL}</strong></span>
+          <span className="hi-ribbon-end">Ends {OFFER_ENDS_LABEL}</span>
+        </a>
+      ) : null}
       <section className="r-band r-band--dark hi-hero">
         <div className="hi-hero-layout">
           <div className="hi-hero-intro">
@@ -212,6 +238,7 @@ export default function Page() {
                 ))}
               </ul>
               <p className="hi-card-foot">The same eye behind India&rsquo;s biggest celebrities, now on you.</p>
+              {offer ? <OfferPrice /> : null}
             </div>
             <a className="hi-cta-btn" href={BOOK_HREF}>Book your Celebrity Image Audit ({PRICE_LABEL}) <span className="arrow">&rarr;</span></a>
             <ul className="hi-cta-points">
@@ -231,7 +258,11 @@ export default function Page() {
             <div className="hi-cta-why">
               <span className="hi-cta-why-lbl">Why {PRICE_LABEL}</span>
               <p className="hi-cta-why-txt">
-                <strong>{PRICE_LABEL} holds the slot.</strong> Sanobar takes 8 audits a week, so the time is blocked only for you.
+                {offer ? (
+                  <><strong>{PRICE_LABEL} is the New Year price.</strong> The audit goes back to {REGULAR_PRICE_LABEL} after {OFFER_ENDS_LABEL}. Sanobar still takes only 8 a week.</>
+                ) : (
+                  <><strong>{PRICE_LABEL} holds the slot.</strong> Sanobar takes 8 audits a week, so the time is blocked only for you.</>
+                )}
               </p>
             </div>
           </div>
@@ -483,7 +514,7 @@ export default function Page() {
             <h2 className="r-h2">Quick answers</h2>
           </header>
           <div className="faq">
-            {FAQ.map((f, i) => (
+            {faq(PRICE_LABEL).map((f, i) => (
               <details className={`faq-item reveal d${Math.min(i + 1, 6)}`} key={i} open={f.most}>
                 <summary className="faq-q">
                   <span className="faq-q-text">{f.q}{f.most ? <span className="most-asked">Most asked</span> : null}</span>
@@ -507,6 +538,7 @@ export default function Page() {
             At the next wedding, the next meeting, the next stage, be the one they remember, for exactly the right
             reasons. One conversation, and a plan built only for you.
           </p>
+          {offer ? <OfferPrice finale /> : null}
           <a className="cta-btn" href={BOOK_HREF}>Book your Celebrity Image Audit ({PRICE_LABEL}) <span className="arrow">&rarr;</span></a>
           <ul className="hi-cta-points r-finale-points">
             <li className="hi-cta-point">
@@ -528,7 +560,7 @@ export default function Page() {
 
       {/* sticky book bar — chrome, appears past the hero, hides at the finale */}
       <div className="hi-sticky" aria-hidden="true">
-        <span className="hi-sticky-scarce"><span className="hi-sticky-dot" aria-hidden="true" />Only 8 audits a week</span>
+        <span className="hi-sticky-scarce"><span className="hi-sticky-dot" aria-hidden="true" />{offer ? `New Year offer ends ${OFFER_ENDS_LABEL} · ` : ""}Only 8 audits a week</span>
         <a className="hi-sticky-btn" href={BOOK_HREF}>Book your Celebrity Image Audit ({PRICE_LABEL}) <span className="arrow">&rarr;</span></a>
       </div>
 
